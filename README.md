@@ -1,4 +1,8 @@
-# Hello Everyone Welcome to [MD ABUL HOSSAIN](https://mdabulhossain.netlify.app) **Enterprise Portfolio** - A comprehensive Enterprise portfolio showcasing cutting-edge AI systems, Cloud Architecture, and Security Engineering Expertise.
+# Hello Everyone Welcome to [MD ABUL HOSSAIN] 
+
+[![Netlify Status](https://api.netlify.com/api/v1/badges/0230904f-b59d-4546-88b2-231feff96108/deploy-status)](https://app.netlify.com/projects/mdahossain/deploys)
+
+**Enterprise Portfolio** - A comprehensive Enterprise portfolio showcasing cutting-edge AI systems, Cloud Architecture, and Security Engineering Expertise.
 
 *SVP & Head of Strategic Partnerships* 
 **TARU Global Access | EUROPEAN F&T Expert| IBM Business Partner Plus | Web of Science Researcher| ORCID| Offshore Architecture Engineer | Business Entrepreneur | Sovereign AI Architect.** 
