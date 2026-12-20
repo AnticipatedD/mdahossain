@@ -1,103 +1,276 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Md Abul Hossain | Enterprise Architect & Senior Researcher</title>
-    <link rel="stylesheet" href="style.css">
-    <script src="animation.script.js" defer></script>
-    <script src="registry-controller.js" defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Md Abul Hossain | Enterprise Architect &amp; Senior Researcher</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --panel: #111827;
+      --card: #161f30;
+      --border: #25324a;
+      --text: #e5e9f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --gold: #fbbf24;
+      --green: #34d399;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .telemetry-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      background: #070a10;
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .system-status { display: flex; align-items: center; gap: 8px; color: var(--green); }
+    .pulse {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 8px var(--green);
+    }
+    .app-container {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      max-width: 1180px;
+      margin: 0 auto;
+      gap: 20px;
+      padding: 20px 16px 40px;
+    }
+    @media (max-width: 820px) {
+      .app-container { grid-template-columns: 1fr; }
+    }
+    .sidebar, .main-panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    h1 { font-size: 20px; letter-spacing: 0.4px; margin-bottom: 4px; }
+    .subtitle { color: var(--muted); font-size: 13px; margin-bottom: 14px; }
+    .badge-stack { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
+    .tag {
+      font-size: 11px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+    }
+    .tag-gold { border-color: #92660f; color: var(--gold); background: rgba(251,191,36,0.08); }
+    .tag-accent { border-color: #155e75; color: var(--accent); background: rgba(56,189,248,0.08); }
+    nav { display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; }
+    .nav-btn {
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .nav-btn.active {
+      border-color: var(--accent);
+      background: rgba(56,189,248,0.12);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .id-list {
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+      font-size: 12px;
+      color: var(--muted);
+      display: grid;
+      gap: 6px;
+      word-break: break-word;
+    }
+    .tab-section { display: none; }
+    .tab-section.active { display: block; }
+    h2 { font-size: 18px; margin-bottom: 12px; color: var(--accent); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .stat-card, .info-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .stat-value { font-size: 24px; font-weight: 700; color: var(--text); }
+    .stat-label { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .info-card h3 { font-size: 14px; margin-bottom: 6px; color: var(--text); }
+    .info-card p, .info-card li { font-size: 13px; color: var(--muted); }
+    .info-card ul { padding-left: 18px; display: grid; gap: 6px; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .btn-link {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 9px 14px;
+      border-radius: 8px;
+      background: rgba(56,189,248,0.14);
+      border: 1px solid var(--accent);
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .stack { display: grid; gap: 12px; }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      padding: 16px;
+      border-top: 1px solid var(--border);
+    }
+  </style>
 </head>
 <body>
-    
-    <!-- Critical for Netlify Project Pages -->
-    <base href="https://mdahossain.netlify.app/">
-    
-    <!-- Upper Telemetry Bar -->
-    <header class="telemetry-bar">
-        <div class="system-status">
-            <span class="pulse-indicator"></span>
-            <span class="mono">NODE // IBM_PARTNER_PLUS_ECOSYSTEM</span>
-        </div>
-        <div class="account-token mono">ACC_ID: 20260728-1631-1400-910f-81a2e05d2683</div>
-    </header>
-
-    <div class="app-container">
-        <!-- Sidebar Navigation Dashboard -->
-        <aside class="sidebar">
-            <div class="profile-block">
-                <h1>MD ABUL HOSSAIN</h1>
-                <p class="subtitle">Systems Architect & AI Governance Lead</p>
-                <div class="meta-badge-stack">
-                    <span class="meta-tag tag-gold">AlphaNova Finalist #57</span>
-                    <span class="meta-tag tag-blue">ORCID: 0009-0004-4378-5298</span>
-                    <span class="meta-tag tag-purple">MS_ID: EX2026D1473148</span>
-                </div>
-            </div>
-            <nav class="nav-menu">
-                <button class="nav-item active" data-target="overview">📊 Overview Console</button>
-                <button class="nav-item" data-target="registries">🛡️ Engineering Registries</button>
-            </nav>
-            <div class="sidebar-footer mono">BPA: FISBIVD03SE (TARU Finland)</div>
-        </aside>
-
-        <!-- Dynamic Main Stage Workspace Window -->
-        <main class="content-window">
-            <!-- OVERVIEW PANEL VIEW -->
-            <section id="overview" class="view-panel active">
-                <div class="view-header">
-                    <h2>Architecture & Verified Metrics</h2>
-                    <p>Production-grade deployment baselines and multi-cloud cross-platform tracking.</p>
-                </div>
-                <div class="metrics-grid">
-                    <div class="metric-card"><div class="metric-val">66</div><div class="metric-lbl">IBM Tracks</div></div>
-                    <div class="metric-card"><div class="metric-val text-ms">58</div><div class="metric-lbl">MS Badges</div></div>
-                    <div class="metric-card"><div class="metric-val text-ms">10</div><div class="metric-lbl">MS Trophies</div></div>
-                    <div class="metric-card"><div class="metric-val text-green">Lv. 9</div><div class="metric-lbl">MS Tier</div></div>
-                </div>
-            </section>
-
-            <!-- REGISTRIES PANEL VIEW -->
-            <section id="registries" class="view-panel">
-                <div class="view-header">
-                    <h2>Engineering Registries</h2>
-                    <p>Audited deployment records across active cloud fabrics.</p>
-                </div>
-                <div class="registry-wrapper">
-                    <table class="registry-table">
-                        <thead>
-                            <tr><th>Course Profile</th><th>Code</th><th>Classification</th><th>Status</th></tr>
-                        </thead>
-                        <tbody>
-                            <tr class="cred-row">
-                                <td>watsonx.governance Level 3</td>
-                                <td><span class="code-span">DLP-QR008091</span></td>
-                                <td><span class="level-tag advanced">Advanced</span></td>
-                                <td><span class="status-dot">Active</span></td>
-                            </tr>
-                            <tr class="cred-row">
-                                <td>Solutions Architect Mastery</td>
-                                <td><span class="code-span">MS-Trophy-Verified</span></td>
-                                <td><span class="level-tag advanced">Trophy</span></td>
-                                <td><span class="status-dot">Active</span></td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </section>
-
-            <section>
-                <h2>Committed Architecture Inventory</h2>
-                <div class="repo-structure">
-                    🗂️ repository root<br>
-                    ├── 📂 config/ 📄 enterprise_manifest.json<br>
-                    └── 📂 watsonx_orchestration/ 📄 strict_prompt_builder.py
-                </div>
-            </section>
-        </main>
+  <header class="telemetry-bar">
+    <div class="system-status">
+      <span class="pulse"></span>
+      <span class="mono">NODE // IBM_PARTNER_PLUS_ECOSYSTEM</span>
     </div>
-    <footer>
-        <p>&copy; 2026 Md Abul Hossain. Managed via secure Git-integrated infrastructure.</p>
-    </footer>
+    <div class="mono">ORCID: 0009-0004-4378-5298</div>
+  </header>
+
+  <div class="app-container">
+    <aside class="sidebar">
+      <h1>MD ABUL HOSSAIN</h1>
+      <p class="subtitle">Systems Architect &amp; AI Governance Lead</p>
+      <div class="badge-stack">
+        <span class="tag tag-gold">AlphaNova Finalist #57</span>
+        <span class="tag tag-accent">Lv. 9 MS Tier</span>
+      </div>
+
+      <nav aria-label="Dashboard Navigation">
+        <button class="nav-btn active" type="button" data-tab="overview">Overview</button>
+        <button class="nav-btn" type="button" data-tab="credentials">Credentials &amp; Governance</button>
+        <button class="nav-btn" type="button" data-tab="research">Research &amp; Portfolio</button>
+        <button class="nav-btn" type="button" data-tab="contact">Contact</button>
+      </nav>
+
+      <div class="id-list mono">
+        <div>MS_ID: EX2026D1473148</div>
+        <div>BPA: FISBIVD03SE (TARU Finland)</div>
+        <div>ACC_ID: 20260728-1631-1400-910f-81a2e05d2683</div>
+      </div>
+    </aside>
+
+    <main class="main-panel">
+      <section id="overview" class="tab-section active">
+        <h2>Executive Overview</h2>
+        <div class="grid">
+          <div class="stat-card">
+            <div class="stat-value">66</div>
+            <div class="stat-label">IBM Tracks Completed</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">58</div>
+            <div class="stat-label">Microsoft Badges</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">10</div>
+            <div class="stat-label">Microsoft Trophies</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">#57</div>
+            <div class="stat-label">AlphaNova Finalist</div>
+          </div>
+        </div>
+        <div class="info-card">
+          <h3>Verified Architecture Focus</h3>
+          <p>Enterprise AI governance, watsonx.governance deployment, cloud systems architecture, and reproducible quantitative/AI research under Vane Enterprise LLC / Taru Syndicate.</p>
+          <a class="btn-link" href="https://doi.org/10.5281/zenodo.21303273" target="_blank" rel="noopener">View Zenodo Publication (DOI: 10.5281/zenodo.21303273)</a>
+        </div>
+      </section>
+
+      <section id="credentials" class="tab-section">
+        <h2>Credentials &amp; Governance</h2>
+        <div class="stack">
+          <div class="info-card">
+            <h3>IBM Partner Plus &amp; Mastery</h3>
+            <ul>
+              <li>watsonx.governance Level 3 — <span class="mono">DLP-QR008091</span></li>
+              <li>Solutions Architect Mastery</li>
+              <li>66 completed IBM learning &amp; ecosystem tracks</li>
+            </ul>
+          </div>
+          <div class="info-card">
+            <h3>Microsoft &amp; Ecosystem Identifiers</h3>
+            <ul>
+              <li>Microsoft Learn Tier: Lv. 9 (58 Badges, 10 Trophies)</li>
+              <li>MS_ID: <span class="mono">EX2026D1473148</span></li>
+              <li>BPA: <span class="mono">FISBIVD03SE</span> (TARU Finland)</li>
+              <li>ORCID: <a href="https://orcid.org/0009-0004-4378-5298" target="_blank" rel="noopener">0009-0004-4378-5298</a></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="research" class="tab-section">
+        <h2>Research &amp; Portfolio</h2>
+        <div class="stack">
+          <div class="info-card">
+            <h3>Zenodo DOI Record</h3>
+            <p>Archived technical publication and architectural reference.</p>
+            <a class="btn-link" href="https://doi.org/10.5281/zenodo.21303273" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.21303273</a>
+          </div>
+          <div class="info-card">
+            <h3>GitHub &amp; Developer Properties</h3>
+            <ul>
+              <li>GitHub: <a href="https://github.com/AnticipatedD" target="_blank" rel="noopener">github.com/AnticipatedD</a></li>
+              <li>Primary Domain: <a href="https://mdhossain.bbroot.com" target="_blank" rel="noopener">mdhossain.bbroot.com</a></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="tab-section">
+        <h2>Contact</h2>
+        <div class="info-card">
+          <h3>Direct Inquiries</h3>
+          <p>Email: <a href="mailto:harigov63@gmail.com">harigov63@gmail.com</a></p>
+          <p style="margin-top: 6px;">GitHub: <a href="https://github.com/AnticipatedD" target="_blank" rel="noopener">https://github.com/AnticipatedD</a></p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    Md Abul Hossain &middot; Enterprise Architecture &amp; AI Governance
+  </footer>
+
+  <script>
+    const buttons = document.querySelectorAll('.nav-btn');
+    const sections = document.querySelectorAll('.tab-section');
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-tab');
+        buttons.forEach((b) => b.classList.remove('active'));
+        sections.forEach((s) => s.classList.remove('active'));
+        btn.classList.add('active');
+        const activeSection = document.getElementById(target);
+        if (activeSection) activeSection.classList.add('active');
+      });
+    });
+  </script>
 </body>
 </html>
