@@ -1,10 +1,10 @@
 [build]
-  command = "python build.py"
   publish = "."
+  command = ""
 
 [[headers]]
   for = "/app-ads.txt"
   [headers.values]
-    Content-Type = "text/plain; charset=utf-8"
     Access-Control-Allow-Origin = "*"
     Cache-Control = "no-cache, no-store, must-revalidate"
+    Content-Type = "text/plain; charset=utf-8"
